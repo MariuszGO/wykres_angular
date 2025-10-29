@@ -1,12 +1,38 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { dane } from './data';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, NgxChartsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('app8');
+  dane1 = dane;
+  view: [number, number] = [700, 300];
+  colorScheme = 'vivid'; 
+  legend = true;
+  animations = true;
+  xAxis = true;
+  yAxis = true;
+  showYAxisLabel = true;
+  showXAxisLabel = true;
+  xAxisLabel = 'Rok';
+  yAxisLabel = 'Ilość ludności';
+  timeline = true;
+ 
+  onSelect(data: any): void {
+    console.log('Item clicked', data);
+  }
+
+  onActivate(data: any): void {
+    console.log('Activate', data);
+  }
+
+  onDeactivate(data: any): void {
+    console.log('Deactivate', data);
+  }
 }
